@@ -37,17 +37,37 @@ def _parser():
     render.add_argument("--fps", type=int)
     render.add_argument("--seconds-per-year", type=float)
 
-    ap = argparse.ArgumentParser(prog="dart-coauth-viz", description=__doc__,
+    fetch_opts = argparse.ArgumentParser(add_help=False)
+    fetch_opts.add_argument("--refresh", action="store_true", help="look up every DOI again")
+
+    web_opts = argparse.ArgumentParser(add_help=False)
+    web_opts.add_argument("--web-out", help="folder for the page (default <out>/web)")
+
+    # list every option in the top-level -h, each shared option once
+    epilog = "".join(_options_text(title, p) for title, p in [
+        ("options for every command", common),
+        ("still, video and all also take", render),
+        ("fetch also takes", fetch_opts),
+        ("web also takes", web_opts),
+    ])
+
+    ap = argparse.ArgumentParser(prog="dart-coauth-viz", description=__doc__, epilog=epilog,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    f = sub.add_parser("fetch", parents=[common], help="update the OpenAlex affiliation cache")
-    f.add_argument("--refresh", action="store_true", help="look up every DOI again")
+    sub.add_parser("fetch", parents=[common, fetch_opts], help="update the OpenAlex affiliation cache")
     sub.add_parser("still", parents=[common, render], help="PNG of the final network")
     sub.add_parser("video", parents=[common, render], help="MP4 animation + PNG of its last frame")
-    w = sub.add_parser("web", parents=[common], help="interactive web page folder")
-    w.add_argument("--web-out", help="folder for the page (default <out>/web)")
+    sub.add_parser("web", parents=[common, web_opts], help="interactive web page folder")
     sub.add_parser("all", parents=[common, render], help="web page, video and still")
     return ap
+
+
+def _options_text(title, parser):
+    fmt = argparse.HelpFormatter(prog="dart-coauth-viz")
+    fmt.start_section(title)
+    fmt.add_arguments(parser._actions)
+    fmt.end_section()
+    return fmt.format_help() + "\n"
 
 
 def main(argv=None):

@@ -20,6 +20,7 @@ Python 3.11 or later. The video also needs [ffmpeg](https://ffmpeg.org) on your 
 ```bash
 cd dart_coauth_viz
 python3 -m venv .venv
+source .venv/bin/activate
 .venv/bin/pip install -e .
 ```
 
