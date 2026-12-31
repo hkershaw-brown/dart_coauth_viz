@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dart-coauth-viz"
+version = "1.0.0"
+description = "Co-author network video, still and interactive web page from the DART publication list"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "networkx",
+    "matplotlib",
+]
+
+[project.scripts]
+dart-coauth-viz = "dart_coauth_viz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dart_coauth_viz = ["web/*", "data/*"]

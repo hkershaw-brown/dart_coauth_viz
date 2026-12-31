@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DART co-authors, 2001–2026</title>
+<meta name="description" content="Interactive network of everyone who has published a paper using DART, the Data Assimilation Research Testbed, 2001–2026.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage" aria-label="Co-author network">
+    <canvas id="net" aria-label="Network of DART co-authors. Use the paper list for a text version." role="img"></canvas>
+    <div id="tip" role="tooltip" hidden></div>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="zoomFit" title="Show everything (or double-click)" aria-label="Show everything">⤢</button>
+    </div>
+    <div id="hint">Hover an author or a line · click to pin · scroll to zoom · drag to pan</div>
+    <div id="timeline">
+      <button id="play" aria-label="Play the network growing from 2001">▶</button>
+      <input id="year" type="range" aria-label="Year">
+      <span id="yearOut" aria-live="off"></span>
+    </div>
+  </main>
+
+  <aside id="side">
+    <header>
+      <div class="titlerow">
+        <h1>DART co-authors</h1>
+        <button id="theme" title="Switch light/dark" aria-label="Switch light or dark theme">◐</button>
+      </div>
+      <p class="sub">Everyone who has published a paper using DART, the Data Assimilation Research Testbed</p>
+    </header>
+
+    <div id="bigyear" aria-live="polite"></div>
+    <dl id="counts"></dl>
+
+    <section>
+      <h2>Color: author's main domain</h2>
+      <ul id="legend"></ul>
+    </section>
+
+    <section>
+      <h2>New organizations</h2>
+      <ol id="orgs"></ol>
+    </section>
+
+    <section id="paperSec">
+      <h2>Papers <span id="pcount"></span></h2>
+      <input id="search" type="search" placeholder="Search titles, journals, authors, institutions" aria-label="Search papers">
+      <div id="people" class="matches" hidden></div>
+      <div id="insts" class="matches" hidden></div>
+      <div id="chip" hidden><span></span><button aria-label="Clear filter">×</button></div>
+      <ol id="papers"></ol>
+    </section>
+
+    <footer>
+      Lines join authors who share a DART paper. Circle size: papers so far. Color: the domain most of the
+      author's papers fall in. Affiliations as of the year shown, from the papers' records in OpenAlex.
+      Source: <a href="https://dart.ucar.edu/publications/" target="_blank" rel="noopener">DART publication list</a>;
+      name variants merged.
+    </footer>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

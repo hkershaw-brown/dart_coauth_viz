@@ -1,0 +1,6 @@
+title_match,domain,note
+# Copy any piece of a title from pubs_classified.csv. Domain must be one of the seven names or Exclude.,,
+Boundary Layer Response to Recent Arctic Sea Ice Loss,Climate & global atmosphere,high-latitude climate feedbacks; rules picked weather
+Experience and Conclusions from the Factor Separation Method,Weather & storms,was unclassified
+# thesis, not plotted: general curvilinear environmental model,Ocean & sea ice,coastal ocean model (GCEM); was unclassified
+# thesis, not plotted: satellitaires géostationnaires,Weather & storms,limited-area solar radiation forecasting thesis; was unclassified

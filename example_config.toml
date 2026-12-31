@@ -1,0 +1,52 @@
+# Settings for dart-coauth-viz.   Run:  dart-coauth-viz all -c example_config.toml
+#
+# Every setting is optional: anything left out keeps the default, which reproduces the DART
+# AMS 2027 versions. Relative paths are relative to this file. Command-line options win over this file.
+
+# ---- input ----
+pubs = "../dart-web/dart-publications.json"
+# domain_overrides = "my_overrides.csv"      # title_match,domain,note  ("" turns them off)
+# first_year = 2001
+# last_year = 2026                           # default: latest year in the list, but not past this year
+
+# ---- output ----
+out_dir = "out"
+cache_dir = "dart_cache"                     # OpenAlex lookups + node positions; keep it between runs
+
+# ---- people and institutions ----
+# Always labelled, as "surname|first name" (lower case, no accents) = name to show.
+[team]
+"elgharamti|mohamad" = "Moha Gharamti"
+"raczka|brett" = "Brett Raczka"
+"anderson|jeffrey" = "Jeffrey L. Anderson"
+# "kershaw|helen" = "Helen Kershaw"
+# "smith|marlee" = "Marlee Smith"
+
+# Fixed affiliation for an author, whatever OpenAlex says.
+[affiliation_override]
+"anderson|jeffrey" = "NSF NCAR"
+
+# Extra or changed institution labels (added to the built-in list).
+# [short_names]
+# "Some Very Long Institution Name" = "SVLIN"
+
+# Other settings, shown with their defaults:
+# n_labels = 12                    # also label this many of the most-published authors
+# org_skip = []                    # organizations never shown, by label
+# generic_orgs = ["NOAA", "SUNY"]  # dropped when a paper lists something more specific
+# affiliation_window = 3.0
+# callout_title = "Ocean & ENSO prediction with CESM"   # "" = from the group's first paper
+# note_min_authors = 6
+# title = "DART co-authors"
+# source_note = "Source: DART publication list. Name variants merged."
+# fps = 30
+# seconds_per_year = 1.2
+# hold_seconds = 7.0
+# width = 1920
+# height = 1080
+# ffmpeg = "ffmpeg"
+
+# Short topic names for the separate-group notes, matched on a piece of the group's first paper title.
+# Setting this table replaces the built-in one.
+# [group_topics]
+# "Transition of Research to Operations for the Hurricane" = "HWRF research to operations"
